@@ -596,6 +596,12 @@ export function renderLaporanTab(container) {
                 <li>Stefani, B. V., Kim, M., Braga, M., Haegel, N. M., Deceglie, M., Ciesla, A., Bonilla, R. S., Altermatt, P. P., Holder, E., Hallam, B., Rüther, R., Wilson, G. J., &amp; Wright, M. (2026). Increasing specific power and the emergence of new markets for crystalline silicon photovoltaics. <em>Cell Reports Physical Science</em>, 7, Article 103208.</li>
             </ol>
         </section>
+
+        <!-- Kredit Aset 3D Poly Pizza -->
+        <section class="card">
+            <h3>Kredit Aset 3D Visualisasi (Poly Pizza)</h3>
+            <p>Model kendaraan, karakter pejalan kaki beranimasi, bangunan perkotaan, vegetasi, serta perlengkapan jalan raya pada kanvas 3D bersumber dari pustaka aset low-poly <strong>Poly Pizza</strong> (<a href="https://poly.pizza" target="_blank" rel="noopener">poly.pizza</a>) di bawah lisensi CC-BY / CC0 oleh kreator terkait, termasuk karya dari <strong>Quaternius</strong> (karakter &amp; paket kendaraan/bangunan), <strong>J-Toastie</strong> (perlengkapan jalan), dan <strong>Nick Slough</strong>.</p>
+        </section>
     </div>
     `;
 }

@@ -27,6 +27,8 @@ html, body {
     font: 14.5px/1.65 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    max-width: 100%;
 }
 
 /* ============================================================
@@ -137,6 +139,9 @@ h1 {
     letter-spacing: -0.02em;
 }
 .subtitle { color: var(--mu); margin: 0; font-size: 13px; }
+.intro-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 100%; }
+.mob-pin-btn { display: none; padding: 5px 10px; font-size: 11.5px; }
+.mob-pin-btn.active { background: rgba(14, 38, 58, 0.92); border-color: var(--cy); color: #fff; }
 .controls-tip {
     font-size: 11.5px;
     color: var(--mu);
@@ -144,6 +149,7 @@ h1 {
     border: 1px solid var(--bd);
     padding: 5px 11px;
     border-radius: 6px;
+    max-width: 100%;
 }
 
 h3 {
@@ -162,7 +168,12 @@ h3 {
     border-radius: 10px;
     padding: 18px;
     margin-bottom: 16px;
+    min-width: 0;
+    max-width: 100%;
 }
+.tab-panel, .workbench > *, .edu-layout > * { min-width: 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 4px 0; }
+#valid-table, #stab-table { overflow-x: auto; }
 
 /* ============================================================
    Split-Screen Interactive Workbench (3D + KPIs | Controls Dock)
@@ -190,7 +201,7 @@ h3 {
 #scene-container {
     position: relative;
     width: 100%;
-    height: clamp(410px, calc(100vh - 255px), 590px);
+    height: clamp(430px, calc(100vh - 240px), 590px);
     padding: 0;
     margin-bottom: 0;
     overflow: hidden;
@@ -957,12 +968,14 @@ th { color: var(--cy); font-weight: 600; background: var(--surface); }
 }
 .eq-math {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     padding: 4px 0;
     color: #f8fafc;
+    max-width: 100%;
 }
 .eq-vars {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 5px 16px;
     margin-top: 10px;
     padding-top: 10px;
@@ -986,7 +999,7 @@ th { color: var(--cy); font-weight: 600; background: var(--surface); }
 .edu-mini-list { padding-left: 18px; color: #cbd5e1; margin: 4px 0 0; font-size: 13px; }
 .edu-mini-list li { margin-bottom: 6px; }
 
-.table-scroll { overflow-x: auto; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
 .edu-table { margin-top: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; }
 .edu-table th, .edu-table td { text-align: left; padding: 9px 12px; vertical-align: top; }
 
@@ -996,6 +1009,7 @@ th { color: var(--cy); font-weight: 600; background: var(--surface); }
     border-radius: 8px;
     padding: 10px 14px;
     margin-top: 10px;
+    max-width: 100%;
 }
 .edu-details summary {
     cursor: pointer;
@@ -1010,6 +1024,8 @@ th { color: var(--cy); font-weight: 600; background: var(--surface); }
     border-radius: 7px;
     padding: 12px 14px;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
     font: 12.5px/1.55 'IBM Plex Mono', monospace;
     color: #dbeafe;
     margin: 8px 0 0;
@@ -1085,7 +1101,7 @@ th { color: var(--cy); font-weight: 600; background: var(--surface); }
 .team-name { font-size: 15px; font-weight: 700; color: var(--tx); margin-bottom: 6px; }
 .team-role { font-size: 12.5px; color: var(--mu); line-height: 1.5; }
 
-.flowchart-wrap { overflow-x: auto; background: #0b1018; border: 1px solid var(--bd); border-radius: 8px; padding: 12px; }
+.flowchart-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; background: #0b1018; border: 1px solid var(--bd); border-radius: 8px; padding: 12px; }
 .flowchart-svg { width: 100%; min-width: 680px; height: auto; display: block; }
 .fc-start { fill: #1e3a5f; stroke: #38bdf8; stroke-width: 1.5; }
 .fc-box   { fill: #16202e; stroke: #475569; stroke-width: 1.5; }
@@ -1105,36 +1121,99 @@ th { color: var(--cy); font-weight: 600; background: var(--surface); }
    Responsive
    ============================================================ */
 @media (max-width: 1220px) {
-    .workbench { grid-template-columns: minmax(0, 1fr) 348px; }
+    .workbench { grid-template-columns: minmax(0, 1fr) 360px; }
+    .hud-tr { max-width: 48%; }
+    .hud-pill, .hud-btn, .hud-select { padding: 4px 8px; font-size: 11px; }
 }
 
 @media (max-width: 1040px) {
     .workbench { grid-template-columns: 1fr; }
     .ctrl-dock-card { position: static; overflow: visible; }
     .dock-body { overflow-y: visible; padding-right: 0; }
-    #scene-container { height: 480px; }
+    #scene-container { height: 460px; }
 }
 
 @media (max-width: 900px) {
-    .edu-layout { grid-template-columns: 1fr; }
+    .topbar { position: static; }
+    .mob-pin-btn { display: inline-flex; }
+    .edu-layout { grid-template-columns: 1fr; gap: 16px; }
     .edu-toc { position: static; }
-    .edu-body { padding: 20px 18px; }
+    .toc-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; }
+    .edu-body { padding: 18px 16px; }
     .hero-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    #tab-simulasi.pin-3d-mobile #scene-container {
+        position: sticky;
+        top: 6px;
+        z-index: 45;
+        height: 235px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+    }
 }
 
 @media (max-width: 700px) {
-    #scene-container { height: 400px; }
-    .ctl { grid-template-columns: 1fr; }
-    h1 { font-size: 19px; }
-    .g { grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); }
-    .hud-tr, .hud-bl { max-width: 95%; }
-    .hud-br { max-width: 90%; }
-    .hud-tr { top: 52px; left: 12px; right: auto; justify-content: flex-start; }
+    main { padding: 12px 10px 48px; }
+    .topbar-inner { padding: 8px 10px; gap: 8px; }
+    .nav-tabs {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        gap: 2px;
+    }
+    .nav-tab {
+        flex: 1 1 auto;
+        padding: 6px 6px;
+        font-size: 11px;
+        text-align: center;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    h1 { font-size: 18px; }
+    .subtitle { font-size: 12px; }
+    .controls-tip { font-size: 11px; padding: 4px 8px; }
+
+    #scene-container { height: 325px; }
+    .hud { gap: 4px; }
+    .hud-tl { top: 8px; left: 8px; right: 8px; max-width: none; }
+    .hud-tr { top: 44px; left: 8px; right: auto; max-width: calc(100% - 16px); justify-content: flex-start; }
+    .hud-bl { bottom: 8px; left: 8px; right: 8px; max-width: none; }
+    .hud-br { bottom: 8px; left: 8px; right: 8px; max-width: none; align-items: stretch; z-index: 30; }
+    .hud-hint { display: none; }
+    .inspect-card { width: 100%; max-height: 215px; overflow-y: auto; padding: 10px; }
+
+    .hud-pill, .hud-btn, .hud-select { padding: 4px 7px; font-size: 10.5px; }
+    .label-3d { font-size: 9.5px; padding: 2px 5px; }
+
+    .kpi { padding: 8px 9px; }
+    .kpi-top { font-size: 10.5px; gap: 4px; }
+    .kpi-val { font-size: 16px; }
+    .kpi-sub { font-size: 10px; }
+
+    .dock-actions { flex-wrap: wrap; }
+    .dock-actions #play-btn { flex: 1 1 auto; justify-content: center; }
+    .dock-actions .reset-btn { padding: 7px 12px; }
+    .dock-actions #mode { flex: 1 1 100%; order: 3; }
+
+    .euler-quick { grid-template-columns: 1fr; padding: 10px; }
+    .euler-quick-item { flex-wrap: wrap; }
+    .edu-grid-2 { grid-template-columns: 1fr; }
+    td, th { padding: 6px 8px; font-size: 11px; }
+    .g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 480px) {
-    main { padding: 12px 10px 44px; }
-    .card { padding: 14px; }
-    #scene-container { height: 340px; }
-    .hero-kpis { grid-template-columns: 1fr; }
+    .card { padding: 12px; }
+    #scene-container { height: 295px; }
+    .num-row { gap: 6px; padding: 6px 7px; }
+    .num-input { width: 52px; font-size: 12px; }
+    .step-btn { width: 25px; }
+    .footwear-btns button { font-size: 10.5px; padding: 7px 3px; }
+    .toc-links { grid-template-columns: 1fr; }
+    .edu-body { padding: 14px 12px; }
+    .eq-card { padding: 11px 12px; }
+    .eq-vars { grid-template-columns: 1fr; }
+    .katex { font-size: 0.92em; }
+    .report-hero h2 { font-size: 17.5px; }
+    .advisor-row, .team-grid { grid-template-columns: 1fr; }
 }

@@ -390,17 +390,26 @@ function setupChartHover() {
     ];
     mapping.forEach(([elId, which, lw, lh]) => {
         const cvs = $(elId);
-        cvs.addEventListener('mousemove', ev => {
+        const handlePoint = (clientX, clientY) => {
             const r = cvs.getBoundingClientRect();
-            const x = (ev.clientX - r.left) / r.width * lw;
-            const y = (ev.clientY - r.top) / r.height * lh;
-            lastMouseClient = { x: ev.clientX, y: ev.clientY };
+            const x = (clientX - r.left) / r.width * lw;
+            const y = (clientY - r.top) / r.height * lh;
+            lastMouseClient = { x: clientX, y: clientY };
             chartSuite.setHover(which, x, y);
-        });
-        cvs.addEventListener('mouseleave', () => {
+        };
+        const clearHover = () => {
             chartSuite.setHover(which, null, null);
             tooltip.classList.add('hidden');
-        });
+        };
+        cvs.addEventListener('mousemove', ev => handlePoint(ev.clientX, ev.clientY));
+        cvs.addEventListener('mouseleave', clearHover);
+        cvs.addEventListener('touchstart', ev => {
+            if (ev.touches[0]) handlePoint(ev.touches[0].clientX, ev.touches[0].clientY);
+        }, { passive: true });
+        cvs.addEventListener('touchmove', ev => {
+            if (ev.touches[0]) handlePoint(ev.touches[0].clientX, ev.touches[0].clientY);
+        }, { passive: true });
+        cvs.addEventListener('touchend', clearHover);
     });
 }
 
@@ -685,6 +694,20 @@ function init() {
     bindToggle('tog-explode', 'explodeCutaway');
     bindToggle('tog-thermal', 'thermalMode');
     bindToggle('tog-flows', 'showFlows');
+
+    const mobPinBtn = $('mob-pin-btn');
+    if (mobPinBtn) {
+        mobPinBtn.onclick = () => {
+            const pinned = $('tab-simulasi').classList.toggle('pin-3d-mobile');
+            mobPinBtn.classList.toggle('active', pinned);
+            mobPinBtn.setAttribute('aria-pressed', String(pinned));
+            mobPinBtn.textContent = pinned ? 'Lepas Pin 3D' : 'Sematkan 3D di Atas';
+            requestAnimationFrame(() => {
+                scene3d._onResize();
+                scene3d.render();
+            });
+        };
+    }
 
     $('inspect-close').onclick = () => showInspectInfo(null);
 
