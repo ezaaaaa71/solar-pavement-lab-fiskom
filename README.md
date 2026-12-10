@@ -27,42 +27,15 @@ Proyek ini disusun untuk memenuhi tugas akhir mata kuliah **Fisika Komputasi** p
 
 ## Gambaran Sistem & Model Multi-Fisika
 
-Simulator menghubungkan 4 domain fisika dalam satu alur waktu berkesinambungan selama 24 jam:
+Simulator menghubungkan domain optik, termal, fotovoltaik, mekanik, dan validasi numerik dalam satu alur waktu berkesinambungan selama 24 jam:
 
-1. **Optik Material Komposit (Hukum Beer–Lambert)**
-
-   $$
-   \tau = e^{-\alpha \cdot d}, \qquad I_{\text{efektif}}(t) = I_{\text{matahari}}(t) \cdot \tau
-   $$
-
-   Menghitung atenuasi intensitas radiasi surya yang melewati lapisan pelindung komposit setebal $d$ dengan koefisien absorpsi $\alpha$.
-
-2. **Termodinamika Permukaan & Interaksi Tanah**
-
-   $$
-   Q_{\text{absorpsi}}(t) = Q_{\text{konduksi}}(t) + Q_{\text{konveksi}}(t)
-   $$
-
-   Menentukan suhu operasional panel $T_{\text{panel}}(t)$ dari kesetimbangan kalor radiasi yang terserap ($\alpha_{\text{panel}} I_{\text{efektif}}$), pelepasan kalor konduksi ke tanah dangkal ($k/\Delta z$), dan konveksi ke udara atmosfer ($h_c$). Tersedia dua model batas tanah: **Sinus Terpotong** dan **Gelombang Teredam terhadap kedalaman $\Delta z$**.
-
-3. **Konversi Fotovoltaik & Energi Harian**
-
-   $$
-   \eta_{\text{aktual}}(t) = \max\!\Bigl(0,\; \eta_0 \bigl[1 - \gamma\bigl(T_{\text{panel}}(t) - 25^\circ\text{C}\bigr)\bigr]\Bigr), \qquad E_{\text{harian}} = \int_0^{24} P(t)\,dt
-   $$
-
-   Menghitung degradasi efisiensi akibat kenaikan suhu serta mengintegrasikan daya listrik harian menggunakan **Aturan Trapesium**.
-
-4. **Mekanika Beban Titik (*Point Load*)**
-
-   $$
-   \sigma = \frac{m \cdot g \cdot f_{\text{dinamis}}}{A_{\text{kontak}}} \le \sigma_{\text{izin}}
-   $$
-
-   Menguji ketahanan komposit terhadap tekanan pijakan pejalan kaki (Sepatu Datar $150\text{ cm}^2$, Hak Balok $10\text{ cm}^2$, dan Stiletto $1\text{ cm}^2$).
-
-5. **Validasi & Uji Stabilitas Numerik**  
-   Membandingkan solusi neraca kalor menggunakan **Metode Bisection** terhadap rumus tertutup ($\Sigma Q = 0$), memvalidasi integrasi **Trapesium vs Solusi Analitik**, serta menguji kondisi stabilitas skema **Euler Eksplisit** ($\Delta t < \Delta t_{\text{krit}} = \frac{2C}{U + h_c}$) terhadap **Euler Implisit** yang stabil tanpa syarat.
+| Domain Fisika | Persamaan Utama | Penjelasan Singkat |
+| :--- | :--- | :--- |
+| **1. Optik (Beer–Lambert)** | **τ = e<sup>−α·d</sup>**<br>**I<sub>efektif</sub>(t) = I<sub>matahari</sub>(t) · τ** | Menghitung atenuasi intensitas radiasi surya melewati komposit setebal *d* dengan koefisien absorpsi *α*. |
+| **2. Termodinamika & Tanah** | **Q<sub>absorpsi</sub>(t) = Q<sub>konduksi</sub>(t) + Q<sub>konveksi</sub>(t)** | Kesetimbangan kalor radiasi panel (**α<sub>panel</sub> · I<sub>efektif</sub>**), konduksi ke tanah (**k/Δz**), dan konveksi udara (**h<sub>c</sub>**) dengan dua model batas tanah: **Sinus Terpotong** dan **Gelombang Teredam terhadap kedalaman Δz**. |
+| **3. Fotovoltaik & Energi** | **η<sub>aktual</sub>(t) = max(0, η<sub>0</sub> [1 − γ(T<sub>panel</sub> − 25 °C)])**<br>**E<sub>harian</sub> = ∫<sub>0</sub><sup>24</sup> P(t) dt** | Menghitung penurunan efisiensi sel surya akibat kenaikan suhu panel serta mengintegrasikan daya harian dengan **Aturan Trapesium**. |
+| **4. Mekanika (*Point Load*)** | **σ = (m · g · f<sub>dinamis</sub>) / A<sub>kontak</sub> ≤ σ<sub>izin</sub>** | Menguji ketahanan struktur komposit terhadap tekanan pijakan pejalan kaki (Sepatu Datar **150 cm²**, Hak Balok **10 cm²**, dan Stiletto **1 cm²**). |
+| **5. Validasi & Stabilitas** | **ΣQ = 0** *(Bisection)*<br>**Δt < Δt<sub>krit</sub> = 2C / (U + h<sub>c</sub>)** *(Euler)* | Membandingkan neraca kalor metode **Bisection** vs tertutup, integrasi **Trapesium vs Analitik**, serta uji kestabilan **Euler Eksplisit** terhadap **Euler Implisit** yang stabil tanpa syarat. |
 
 ---
 
@@ -81,11 +54,11 @@ Aplikasi terbagi menjadi **3 tab utama** pada bilah navigasi atas:
 - **Dashboard Output & 5 Grafik Inti Real-Time:**
   - **4 Kartu Hero KPI *Live*** langsung di bawah kanvas 3D, diikuti rincian parameter termal & bilah distribusi energi harian.
   - **5 Grafik Interaktif** dengan *hover crosshair tooltip* dan transisi animasi halus:
-    1. Profil Suhu ($^\circ\text{C}$), Efek Komposit, & Efisiensi Panel ($\%$)
-    2. Daya Listrik Keluaran per $\text{m}^2$ ($\text{W/m}^2$)
-    3. Energi Harian vs Tebal Komposit ($\text{mm} \rightarrow \text{Wh/m}^2$)
-    4. Validasi Kekekalan Energi: $Q_{\text{serap}}$ vs $Q_{\text{konduksi}} + Q_{\text{konveksi}}$ + tabel galat Bisection & Trapesium
-    5. Uji Stabilitas Euler Eksplisit: Suhu Panel untuk beberapa variasi $\Delta t$ vs Referensi Euler Implisit + tabel kestabilan
+    1. Profil Suhu (°C), Efek Komposit, & Efisiensi Panel (%)
+    2. Daya Listrik Keluaran per m² (W/m²)
+    3. Energi Harian vs Tebal Komposit (mm → Wh/m²)
+    4. Validasi Kekekalan Energi: Q<sub>serap</sub> vs Q<sub>konduksi</sub> + Q<sub>konveksi</sub> + tabel galat Bisection & Trapesium
+    5. Uji Stabilitas Euler Eksplisit: Suhu Panel untuk beberapa variasi Δt vs Referensi Euler Implisit + tabel kestabilan
 
 ### 2. Tab `Materi & Persamaan`
 Halaman referensi edukatif terstruktur (dirender rapi dengan **KaTeX**) yang memuat teori multi-fisika, persamaan lengkap, tabel komparasi mekanik, potongan algoritma eliminasi Gauss / LU / Gauss-Seidel / Runge-Kutta, serta kuis pemahaman interaktif.
@@ -104,8 +77,8 @@ Berisi identitas laporan proyek, rumusan masalah, kebaruan (*novelty*), diagram 
    - **Inspeksi fisis:** Klik salah satu objek di dalam simulasi (seperti ubin PV, pejalan kaki, gardu daya, atau lapisan tanah).
 2. **Eksperimen Variabel Bebas (Panel Kanan):**
    - Ubah **Tebal `d`** atau **`α Optik`** pada kategori *Komposit* sambil menekan kamera **`Bedah Lapisan`** + **`Explode Lapisan`** untuk mengamati pengaruh ketebalan komposit terhadap transmitansi cahaya, suhu panel, dan energi harian.
-   - Pilih tombol **`Stiletto (1 cm²)`** pada *Alas Kaki Cepat* dan pindah ke kamera **`Uji Pijakan`** untuk melihat lonjakan tegangan tekan ($\sigma$) pada bidang kontak sempit.
-   - Masuk ke kategori **`Euler Δt`**, naikkan nilai **`Δt Kasar`** melebihi nilai batas kritis ($\Delta t_{\text{krit}}$), lalu gulir ke grafik ke-5 (**Uji Stabilitas Numerik**) untuk mengamati osilasi divergen skema Euler Eksplisit dibandingkan kestabilan Euler Implisit.
+   - Pilih tombol **`Stiletto (1 cm²)`** pada *Alas Kaki Cepat* dan pindah ke kamera **`Uji Pijakan`** untuk melihat lonjakan tegangan tekan (`σ`) pada bidang kontak sempit.
+   - Masuk ke kategori **`Euler Δt`**, naikkan nilai **`Δt Kasar`** melebihi nilai batas kritis (`Δt_krit`), lalu gulir ke grafik ke-5 (**Uji Stabilitas Numerik**) untuk mengamati osilasi divergen skema Euler Eksplisit dibandingkan kestabilan Euler Implisit.
 
 ---
 
