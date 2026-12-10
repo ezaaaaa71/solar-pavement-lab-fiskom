@@ -156,9 +156,9 @@ let chartSuite;
 let scene3d;
 
 function initCanvases() {
-    ctxMain  = fitCanvas($('chart-main'),  920, 840);
-    ctxValid = fitCanvas($('chart-valid'), 920, 390);
-    ctxStab  = fitCanvas($('chart-stab'),  920, 560);
+    ctxMain  = fitCanvas($('chart-main'),  920, 546);
+    ctxValid = fitCanvas($('chart-valid'), 920, 214);
+    ctxStab  = fitCanvas($('chart-stab'),  920, 214);
     chartSuite = new ChartSuite(ctxMain, ctxValid, ctxStab);
 }
 
@@ -384,9 +384,9 @@ function update() {
 function setupChartHover() {
     const tooltip = $('chart-tooltip');
     const mapping = [
-        ['chart-main',  'main',  920, 840],
-        ['chart-valid', 'valid', 920, 390],
-        ['chart-stab',  'stab',  920, 560]
+        ['chart-main',  'main',  920, 546],
+        ['chart-valid', 'valid', 920, 214],
+        ['chart-stab',  'stab',  920, 214]
     ];
     mapping.forEach(([elId, which, lw, lh]) => {
         const cvs = $(elId);

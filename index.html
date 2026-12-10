@@ -162,7 +162,7 @@
             <div class="section-head-row">
                 <h3>Rincian Parameter Termal &amp; Distribusi Energi Harian</h3>
                 <div class="quick-anchors">
-                    <a href="#sec-charts-main" class="anchor-chip">5 Grafik Simulasi</a>
+                    <a href="#sec-charts-main" class="anchor-chip">3 Grafik Utama</a>
                     <a href="#sec-charts-valid" class="anchor-chip">Validasi Fisis</a>
                     <a href="#sec-charts-stab" class="anchor-chip">Uji Stabilitas Euler</a>
                 </div>
@@ -178,25 +178,24 @@
             </div>
         </div>
 
-        <!-- 5 GRAFIK UTAMA -->
+        <!-- 3 GRAFIK UTAMA -->
         <div id="sec-charts-main" class="card chart-card">
             <div class="chart-head">
-                <h3>Grafik Simulasi Real-Time</h3>
+                <h3>Grafik Simulasi Real-Time (3 Grafik Utama)</h3>
                 <span class="chart-hint">Arahkan kursor ke grafik untuk inspeksi nilai</span>
             </div>
-            <canvas id="chart-main" class="chart-canvas" width="920" height="840"></canvas>
+            <canvas id="chart-main" class="chart-canvas" width="920" height="546"></canvas>
         </div>
 
         <!-- VALIDASI FISIS -->
         <div id="sec-charts-valid" class="card chart-card">
-            <h3>Validasi Fisis (Numerik vs Analitik)</h3>
+            <h3>Validasi Fisis (Kekekalan Energi &amp; Numerik)</h3>
             <div class="note" style="margin-bottom:12px">
-                <b>Kekekalan Energi &amp; Bisection.</b>
-                Grafik atas: Q<sub>serap</sub> harus sama dengan Q<sub>konduksi</sub> + Q<sub>konveksi</sub> (&Sigma;Q = 0).
-                Grafik bawah: suhu panel metode numerik harus berimpit dengan rumus tertutup.
-                Tabel integrasi trapezoid dibanding integral analitik.
+                <b>Kekekalan Energi &amp; Validasi Tabel.</b>
+                Grafik di bawah memverifikasi neraca Q<sub>serap</sub> = Q<sub>konduksi</sub> + Q<sub>konveksi</sub> (&Sigma;Q = 0).
+                Tabel merangkum galat metode Bisection vs rumus tertutup serta integrasi Trapesium vs analitik.
             </div>
-            <canvas id="chart-valid" class="chart-canvas" width="920" height="390"></canvas>
+            <canvas id="chart-valid" class="chart-canvas" width="920" height="214"></canvas>
             <div id="valid-table"></div>
         </div>
 
@@ -211,7 +210,7 @@
                 Ditambahkan kapasitas kalor C. Stabil bila &Delta;t &lt; 2C/(U+h). Kurva divergen dipotong di batas sumbu.
             </div>
             <div id="euler-quick" class="euler-quick"></div>
-            <canvas id="chart-stab" class="chart-canvas" width="920" height="560"></canvas>
+            <canvas id="chart-stab" class="chart-canvas" width="920" height="214"></canvas>
             <div id="stab-table"></div>
         </div>
 

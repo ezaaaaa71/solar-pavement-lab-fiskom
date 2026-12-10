@@ -382,9 +382,9 @@ function renderPanel(ctx, p, nowMs, hover) {
 
 export class ChartSuite {
     constructor(ctxMain, ctxValid, ctxStab) {
-        this.main  = createChartState(ctxMain,  W, 840);
-        this.valid = createChartState(ctxValid, W, 390);
-        this.stab  = createChartState(ctxStab,  W, 560);
+        this.main  = createChartState(ctxMain,  W, 546);
+        this.valid = createChartState(ctxValid, W, 214);
+        this.stab  = createChartState(ctxStab,  W, 214);
         this.lastStabStats = null;
         this.lastValidStats = null;
     }
@@ -410,29 +410,21 @@ export class ChartSuite {
 
             const specs = [
                 {
-                    y: 30, h: 122, x0: 0, x1: 24, tickX: 6, isTime: true,
+                    y: 32, h: 132, x0: 0, x1: 24, tickX: 6, isTime: true,
                     marker: P.t, markerFmt: fmtClock,
-                    title: '1. Radiasi Insiden vs Tertransmisi Komposit (W/m²)',
+                    title: '1. Profil Suhu (°C), Efek Komposit, & Efisiensi Panel (%)',
                     lines: [
-                        { n: 'I insiden',      f: v => irradiance(v, P.Im), lo: 0, hi: hiI, c: '#f6b94a', unit: ' W/m²' },
-                        { n: 'I tertransmisi', f: v => ss(v).Ie,            lo: 0, hi: hiI, c: '#4cc9f0', fill: true, bead: true, unit: ' W/m²' }
+                        { n: 'T tanah',     f: v => ss(v).Tg,                      lo: loT, hi: hT, c: '#5fd68a', unit: ' °C' },
+                        { n: 'T udara',     f: v => ss(v).Tu,                      lo: loT, hi: hT, c: '#6ea8ff', unit: ' °C' },
+                        { n: 'T telanjang', f: v => steadyState(v, P, 0, true).Tp, lo: loT, hi: hT, c: '#ff9f43', dash: true, unit: ' °C' },
+                        { n: 'T panel',     f: v => ss(v).Tp,                      lo: loT, hi: hT, c: '#ff6b6b', fill: true, bead: true, unit: ' °C' },
+                        { n: 'η %',         f: v => irradiance(v, P.Im) > 0 ? ss(v).eta * 100 : null, lo: loEta, hi: hiEta, c: '#e8eef6', dash: true, unit: ' %' }
                     ]
                 },
                 {
-                    y: 196, h: 122, x0: 0, x1: 24, tickX: 6, isTime: true,
+                    y: 210, h: 132, x0: 0, x1: 24, tickX: 6, isTime: true,
                     marker: P.t, markerFmt: fmtClock,
-                    title: '2. Profil Suhu (°C) & Efisiensi Panel Aktual (%)',
-                    lines: [
-                        { n: 'T tanah', f: v => ss(v).Tg, lo: loT, hi: hT, c: '#5fd68a', unit: ' °C' },
-                        { n: 'T udara', f: v => ss(v).Tu, lo: loT, hi: hT, c: '#6ea8ff', unit: ' °C' },
-                        { n: 'T panel', f: v => ss(v).Tp, lo: loT, hi: hT, c: '#ff6b6b', fill: true, bead: true, unit: ' °C' },
-                        { n: 'η %',     f: v => irradiance(v, P.Im) > 0 ? ss(v).eta * 100 : null, lo: loEta, hi: hiEta, c: '#e8eef6', dash: true, unit: ' %' }
-                    ]
-                },
-                {
-                    y: 362, h: 122, x0: 0, x1: 24, tickX: 6, isTime: true,
-                    marker: P.t, markerFmt: fmtClock,
-                    title: '3. Daya Listrik Keluaran per m² (W/m²)',
+                    title: '2. Daya Listrik Keluaran per m² (W/m²)',
                     lines: [
                         { n: 'P ideal',     f: v => ss(v).Pi,                      lo: 0, hi: hiP, c: '#8fa0b5', dash: true, unit: ' W/m²' },
                         { n: 'P telanjang', f: v => steadyState(v, P, 0, true).Pw, lo: 0, hi: hiP, c: '#f6b94a', dash: true, unit: ' W/m²' },
@@ -440,19 +432,9 @@ export class ChartSuite {
                     ]
                 },
                 {
-                    y: 528, h: 122, x0: 0, x1: 24, tickX: 6, isTime: true,
-                    marker: P.t, markerFmt: fmtClock,
-                    title: '4. Efek Thermal Blocking: Dengan vs Tanpa Komposit (°C)',
-                    lines: [
-                        { n: 'T + komposit', f: v => ss(v).Tp,                      lo: loT, hi: hT, c: '#ff6b6b', fill: true, unit: ' °C' },
-                        { n: 'T telanjang',  f: v => steadyState(v, P, 0, true).Tp, lo: loT, hi: hT, c: '#ff9f43', dash: true, unit: ' °C' },
-                        { n: 'T udara',      f: v => ss(v).Tu,                      lo: loT, hi: hT, c: '#6ea8ff', unit: ' °C' }
-                    ]
-                },
-                {
-                    y: 694, h: 122, x0: 0, x1: xMaxD, tickX: tickD, isTime: false,
+                    y: 388, h: 132, x0: 0, x1: xMaxD, tickX: tickD, isTime: false,
                     marker: P.d, markerFmt: v => `d=${v.toFixed(1)}mm`,
-                    title: '5. Energi Harian vs Tebal Komposit (mm → Wh/m²)',
+                    title: '3. Energi Harian vs Tebal Komposit (mm → Wh/m²)',
                     lines: [
                         { n: 'E komposit',  f: v => dailyEnergy(P, Math.max(v, 0.01))[2], lo: 0, hi: hE, c: '#5fd68a', fill: true, bead: true, unit: ' Wh/m²' },
                         { n: 'E telanjang', f: () => B[2],                                lo: 0, hi: hE, c: '#f6b94a', dash: true, unit: ' Wh/m²' }
@@ -468,24 +450,21 @@ export class ChartSuite {
             this.main.morphStart = now;
         } else {
             this.main.panels.forEach((p, idx) => {
-                p.marker = idx < 4 ? P.t : P.d;
+                p.marker = idx < 2 ? P.t : P.d;
             });
         }
 
-        // --- 2. VALIDATION CHARTS ---
+        // --- 2. VALIDATION CHART (1 grafik neraca energi; galat Bisection & Trapezoid di tabel) ---
         if (this.valid.paramKey !== key) {
             const U = Math.max(0.01, P.k) / Math.max(0.005, P.dz);
-            let rm = 0, dm = 0, mx = 0, qaMax = 0;
+            let rm = 0, dm = 0, qaMax = 0;
             for (let i = 0; i <= 240; i++) {
                 const s = ss(i / 10);
                 const y = numericalTp(s.Qa, s.Tg, s.Tu, P);
                 rm = Math.max(rm, Math.abs(s.Qa - U * (y - s.Tg) - Math.max(0.1, P.hc) * (y - s.Tu)));
                 dm = Math.max(dm, Math.abs(y - s.Tp));
-                mx = Math.max(mx, s.Tp);
                 qaMax = Math.max(qaMax, s.Qa);
             }
-            const loT = Math.min(10, Math.floor((Math.min(P.Tn, P.Un) - 5) / 10) * 10);
-            const hT = Math.max(loT + 20, Math.ceil((mx + 5) / 10) * 10);
             const hiQ = Math.max(1100, Math.ceil((qaMax + 100) / 100) * 100);
             const sum = v => {
                 const s = ss(v), y = numericalTp(s.Qa, s.Tg, s.Tu, P);
@@ -494,23 +473,14 @@ export class ChartSuite {
 
             const specs = [
                 {
-                    y: 32, h: 140, x0: 0, x1: 24, tickX: 6, isTime: true,
+                    y: 32, h: 154, x0: 0, x1: 24, tickX: 6, isTime: true,
                     marker: P.t, markerFmt: fmtClock,
-                    title: '6. Hukum Kekekalan Energi: Q_serap vs Q_konduksi + Q_konveksi (W/m²)',
+                    title: '4. Validasi Kekekalan Energi: Q_serap vs Q_konduksi + Q_konveksi (W/m²)',
                     lines: [
                         { n: 'Q serap',     f: v => ss(v).Qa,              lo: -300, hi: hiQ, c: '#f6b94a', fill: true, bead: true, unit: ' W/m²' },
                         { n: 'Q kond+konv', f: v => sum(v)[0] + sum(v)[1], lo: -300, hi: hiQ, c: '#4cc9f0', dash: true, unit: ' W/m²' },
                         { n: 'Q kond',      f: v => sum(v)[0],             lo: -300, hi: hiQ, c: '#d68cff', unit: ' W/m²' },
                         { n: 'Q konv',      f: v => sum(v)[1],             lo: -300, hi: hiQ, c: '#ff9f43', unit: ' W/m²' }
-                    ]
-                },
-                {
-                    y: 222, h: 140, x0: 0, x1: 24, tickX: 6, isTime: true,
-                    marker: P.t, markerFmt: fmtClock,
-                    title: '7. Validasi Bisection vs Rumus Analitik Tertutup (°C)',
-                    lines: [
-                        { n: 'Numerik (bisection)', f: v => numericalTp(ss(v).Qa, ss(v).Tg, ss(v).Tu, P), lo: loT, hi: hT, c: '#ff6b6b', fill: true, bead: true, unit: ' °C' },
-                        { n: 'Analitik (tertutup)', f: v => ss(v).Tp,                                     lo: loT, hi: hT, c: '#e8eef6', dash: true, unit: ' °C' }
                     ]
                 }
             ];
@@ -526,7 +496,7 @@ export class ChartSuite {
             this.valid.panels.forEach(p => { p.marker = P.t; });
         }
 
-        // --- 3. STABILITY CHARTS ---
+        // --- 3. STABILITY CHART (1 grafik seri waktu suhu Euler vs variasi Δt) ---
         if (this.stab.paramKey !== key) {
             const U = Math.max(0.01, P.k) / Math.max(0.005, P.dz);
             const tc = Math.max(100, P.Cp * 1000) / (U + Math.max(0.1, P.hc));
@@ -547,47 +517,23 @@ export class ChartSuite {
                 return Math.min(m, 1e8);
             };
             const run = ds.map(d => eulerMarch(d, P, false));
-            const eta = y => Math.max(0, P.e0 / 100 * (1 - P.g / 100 * (y - 25)));
             const at = (a, t, dm) => interpolateEuler(a, t, dm);
 
             let mx = 0;
             for (let i = 0; i <= 240; i++) mx = Math.max(mx, ss(i / 10).Tp);
             const loT = Math.min(10, Math.floor((Math.min(P.Tn, P.Un) - 5) / 10) * 10);
             const hT = Math.max(loT + 20, Math.ceil((mx + 10) / 10) * 10);
-            const hiP = Math.max(280, Math.ceil((P.Im * P.e0 / 100 + 20) / 50) * 50);
-            const x1Dt = Math.max(120, Math.ceil(Math.max(dtCustom, kr <= 360 ? kr * 1.15 : 120) / 20) * 20);
-            const tickDt = Math.ceil(x1Dt / 6 / 10) * 10;
-            const lg = (d, impl) => Math.log10(Math.max(err(eulerMarch(d, P, impl), d), 1e-2));
 
             const specs = [
                 {
-                    y: 32, h: 134, x0: 0, x1: 24, tickX: 6, isTime: true,
+                    y: 32, h: 154, x0: 0, x1: 24, tickX: 6, isTime: true,
                     marker: P.t, markerFmt: fmtClock,
-                    title: '8. Suhu Panel Euler Eksplisit untuk Beberapa Δt vs Referensi (°C)',
+                    title: '5. Uji Stabilitas Euler Eksplisit: Suhu Panel untuk Beberapa Δt vs Referensi (°C)',
                     lines: [{ n: 'Ref implisit 1mnt', f: v => at(ref, v, 1), lo: loT, hi: hT, c: '#e8eef6', dash: true, unit: ' °C' }]
                         .concat(run.map((y, j) => ({
                             n: `Δt=${ds[j]}m ${ds[j] > kr ? '✗' : '✓'}`,
-                            f: v => at(y, v, ds[j]), lo: loT, hi: hT, c: cl[j], fill: j === 0, unit: ' °C'
+                            f: v => at(y, v, ds[j]), lo: loT, hi: hT, c: cl[j], fill: j === 0, bead: j === 0, unit: ' °C'
                         })))
-                },
-                {
-                    y: 210, h: 134, x0: 0, x1: 24, tickX: 6, isTime: true,
-                    marker: P.t, markerFmt: fmtClock,
-                    title: '9. Daya Listrik P(t) untuk Beberapa Δt (W/m²)',
-                    lines: run.map((y, j) => ({
-                        n: `Δt=${ds[j]}m`,
-                        f: v => ss(v).Ie * eta(at(y, v, ds[j])),
-                        lo: 0, hi: hiP, c: cl[j], fill: j === 0, bead: j === 0, unit: ' W/m²'
-                    }))
-                },
-                {
-                    y: 388, h: 138, x0: 0, x1: x1Dt, tickX: tickDt, isTime: false,
-                    marker: Math.min(kr, x1Dt), markerFmt: v => `Δt_kr=${v.toFixed(1)}m`,
-                    title: '10. Peta Stabilitas: log₁₀ Galat Maks (°C) vs Δt (menit)',
-                    lines: [
-                        { n: 'Eksplisit', f: v => lg(Math.max(Math.round(v), 1), false), lo: -2, hi: 8, c: '#ff6b6b', fill: true, unit: '' },
-                        { n: 'Implisit',  f: v => lg(Math.max(Math.round(v), 1), true),  lo: -2, hi: 8, c: '#5fd68a', dash: true, unit: '' }
-                    ]
                 }
             ];
 
@@ -605,9 +551,7 @@ export class ChartSuite {
             }));
             this.lastStabStats = { key, tc, kr, ds, errResults };
         } else {
-            this.stab.panels.forEach((p, idx) => {
-                if (idx < 2) p.marker = P.t;
-            });
+            this.stab.panels.forEach(p => { p.marker = P.t; });
         }
 
         return {
